@@ -52,3 +52,37 @@ And its base:
 
 **Tankun's words.** The message giving the five goals, too long. Tankun: "It forks Go's compiler, though." Tankun: "Woah,
 new mem model is safer than taking theirs, though" Asked "Log that?", the owner chose: "Y"
+
+## D3. Where Go would quietly share a value, Friend asks for `copy` or `give`
+
+2026-12-21.
+
+**Chosen.** No two names ever share a value that can change. Where Go would make them share one, plain `b = a` is
+refused, and the writer says which they mean (the syntax around the words is a placeholder):
+- **`b = copy a`** makes two separate values, copied right there, all the way down.
+- **`b = give a`** hands the value to `b` with nothing copied, and using `a` afterwards is refused.
+
+A word is needed only when a list, a map, or something holding one goes from a name to a second holder: a new name, a
+record's field, an item in a list, or another goroutine. None is needed for:
+- numbers, booleans, text, and records made only of those, where `b = a` means the same as in Go;
+- passing a value to a procedure that only reads it, which lends it for the call with no copy;
+- fresh values, as a list written out, and a procedure's result.
+
+**Not decided.** What a value that really must be shared looks like, as a cache many goroutines use. How a procedure
+changes a value it's lent.
+
+**Weighed.**
+- Wax's rule (Wax D15), which the design session first proposed: `b = a` gives `b` its own value, copied only when one
+  of them changes. A Go programmer would read it as sharing, with no warning, and a change could cost a whole copy that
+  the code never shows.
+- Memory words everywhere. More to write and learn where nothing could go wrong, against goal 1 (D2).
+- `move`, in place of `give`. It's Rust's and C++'s word, and the value doesn't move, only its owner changes (goal 3).
+- The cost: code that needed no word in Go needs one here, and a translator that can't tell which was meant picks `copy`
+  or asks.
+
+**Why this won.** The one place Go and Friend differ is the one place the code has to say so. A copy costs exactly where
+it's written, and nothing has to be counted while the program runs.
+
+**Tankun's words.** Tankun: "Go people (since we're pitching moving) might see that as the same as Go. So, how about we
+require the memory word for those situations, but not like yk? Visible mem everywhere" Tankun: "What's `move`? `give`?"
+Asked "`copy` or `give`, required exactly where Go would quietly share?", the owner chose: "Y"
