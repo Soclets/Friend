@@ -157,3 +157,23 @@ With D3, no Friend program can have a data race, and that's checked before it ru
 
 **Tankun's words.** Tankun: "What's this?" Asked "Does that make sense, and should Friend work that way?", the owner
 chose: "Y. A Q before we continue, is `xs[pos: 3]` an exception in Wx?"
+
+## D6. Friend takes Wax's bracket rule
+
+2026-12-21.
+
+**Chosen.** Each bracket has one job, as in Wax (Wax D228, D232):
+
+| Bracket | Its job | As |
+|---|---|---|
+| `( )` | a procedure's parameters, and its arguments at a call | `heal(edit goblin, by: 5)` |
+| `{ }` | the parts of something, listed: items, fields, pairs | `{1, 2, 3}`, `Enemy{name: "Gob"}`, `{"orc": 3}` |
+| `[ ]` | right after something, which one exactly, always labelled: a value's part, or a type's settings | `xs[pos: 1]`, `scores[key: "A"]`, `Array<Int>[len: 3]` |
+| `< >` | a generic's types | `List<Int>` |
+
+Two jobs are exceptions, named here and written with no mark, as in Wax (Wax D230): `( )` also groups maths, as
+`(a + b) * 2`, and text fills in its braces, as `"{goblin.hp} hp"`.
+
+**Not decided.** How a type is written beside a name, as Wax's spaced ` : `, and which labels Friend's `[ ]` takes.
+
+**Tankun's words.** The design session offered Wax's bracket rule as it stands. Tankun: "Y, take Wax's bracket rule"
