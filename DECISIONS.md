@@ -86,3 +86,37 @@ it's written, and nothing has to be counted while the program runs.
 **Tankun's words.** Tankun: "Go people (since we're pitching moving) might see that as the same as Go. So, how about we
 require the memory word for those situations, but not like yk? Visible mem everywhere" Tankun: "What's `move`? `give`?"
 Asked "`copy` or `give`, required exactly where Go would quietly share?", the owner chose: "Y"
+
+## D4. A procedure that may change what it's lent says `edit`, on the parameter and at the call
+
+2026-12-21.
+
+**Chosen.** Passing a value to a procedure lends it for the call. One that only reads it needs no word (D3). One that may
+change it says **`edit`** on the parameter, and the call says it too, or it's refused (the syntax around the word is a
+placeholder):
+
+```
+// heal may change goblin
+heal(edit goblin, by: 5)
+sort(edit scores)
+
+// show only reads it
+show(goblin)
+```
+
+So no word at a call means nothing of the caller's changes, and `copy`, `give` (D3) and `edit` each say what happens to
+the value. `mut` is left for making a name that can change.
+
+**Not decided.** How a method that changes its value is called. What happens when one call is lent the same value twice.
+
+**Weighed.**
+- `mut` at the call, as `heal(mut goblin)`, which the design session proposed. It reads as making a new name, two jobs
+  for one word, against goal 3 (D2).
+- `lend.mut`, as Tankun says Cyborg has it. Friend writes no word for plain lending, so a reader would meet a kind of
+  `lend` without ever meeting `lend`, and need two ideas for one word. It would make the house languages look alike.
+- Plain `lend`. Reading is lending too, and the word doesn't say the value may change. `change` says it, but is longer.
+- Nothing at the call, as in Wax (Wax D225), which has no memory words. A Go programmer reads `heal(goblin)` as leaving
+  goblin alone, since in Go it does, and Go's `slices.Sort(xs)` changes `xs` with no sign of it.
+
+**Tankun's words.** Tankun: "Sounds like decl" Tankun: "In Cyborg, it's `LEND.mut`" Asked "Go with `edit`?", the owner
+chose: "Y, go with `edit`"
