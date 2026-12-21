@@ -120,3 +120,40 @@ the value. `mut` is left for making a name that can change.
 
 **Tankun's words.** Tankun: "Sounds like decl" Tankun: "In Cyborg, it's `LEND.mut`" Asked "Go with `edit`?", the owner
 chose: "Y, go with `edit`"
+
+## D5. Shared data is `shared`, with its lock built in, reached only in a `read` or `edit` block
+
+2026-12-21.
+
+**Chosen.** Data that several goroutines use at the same time is marked `shared` where it's made, and its lock is part of
+it. It's reached only inside a block, which locks it on the way in and unlocks it at `end` (the syntax is a
+placeholder):
+
+```
+scores = shared {"A": 10, "B": 10}
+
+edit scores as s
+    s[key: "A"] = s[key: "A"] + 1
+end
+
+read scores as s
+    show(s[key: "A"])
+end
+```
+
+- **`edit` lets one goroutine in at a time, and `read` lets many look at once.** `edit` means what it does in D4: this
+  may change it.
+- **Using it outside a block is refused,** so the lock can't be forgotten, and `end` unlocks it even when something
+  fails halfway.
+- **Passing it around needs no word** (D3): sharing is its point, and `shared` says so where it's made.
+
+With D3, no Friend program can have a data race, and that's checked before it runs.
+
+**Not decided.** Deadlocks, where two goroutines each wait for what the other has open.
+
+**Weighed.**
+- A lock beside the data, as Go's `sync.Mutex`. Nothing makes a program use it, and forgetting it once is a data race
+  that still compiles.
+
+**Tankun's words.** Tankun: "What's this?" Asked "Does that make sense, and should Friend work that way?", the owner
+chose: "Y. A Q before we continue, is `xs[pos: 3]` an exception in Wx?"
