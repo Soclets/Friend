@@ -180,8 +180,8 @@ Two jobs are exceptions, named here and written with no mark, as in Wax (Wax D23
 
 (Changed by D10: `[ ]` narrows down which one, and can also stand in front of a type, as `[3] Int` and `[Text] Int`.)
 
-(Changed by D14: the two exceptions are marked, as `#(a + b) * 2` and `"#{goblin.hp} hp"`. Examples from before D14 leave the mark
-out.)
+(Changed by D14: the two exceptions are marked, as `#(a + b) * 2`, and text is filled in with `#{ }`. Examples from before
+D14 leave the mark out.)
 
 ## D7. `=` makes a name for good, `<-` makes and changes one that can change, and the type follows the name
 
@@ -657,3 +657,48 @@ keeps its `()`, as here, or is written bare, as in Wax.
 - The cost: `|>` looks strange at first, and `edit goblin |> hurt(by: 5)` is longer.
 
 **Tankun's words.** Asked "Methods inside their type, called only with `|>`?", the owner chose: "Y"
+
+## D20. A parameter is labelled only if its `proc` says so, on a `labels` line
+
+2026-12-22.
+
+**Chosen.**
+
+> **A parameter is labelled only if its `proc` says so, and then the label is required.**
+
+```
+proc hurt(edit enemy Enemy, amount Int)
+    labels {amount as by}
+    enemy.hp <- _ - amount
+end
+
+proc max(a Int, b Int) Int
+
+// allowed
+edit goblin |> hurt(by: 5)
+top _ = max(3, 5)
+
+// refused: hurt says this one is `by`
+edit goblin |> hurt(5)
+
+// refused: max has no labels
+top _ = max(a: 3, b: 5)
+```
+
+The `labels` line is the first in the body, each pair written `parameter as label`, as in Wax (Wax D41) and Flint
+(Flint D9). Examples from before D20 leave the line out.
+
+**Weighed.**
+- Labelling every argument with its parameter's name, which the design session argued for after Tankun's sketch wrote
+  `double(x: 10)`: one rule with no exceptions, matching `xs[pos: 1]` and `Enemy{name: "Gob"}`. The rule is simpler, but
+  using it isn't: a caller has to know the name of every parameter of every `proc`, even `a` and `b`, and its writer
+  can't rename one without breaking every call. An editor helps, but the language shouldn't need one.
+- The same with the first argument bare, which the design session proposed first. It has the same trouble.
+
+**Why this won.** A caller learns only the labels someone chose on purpose, and a parameter can read well inside, as
+`amount`, and at the call, as `by`.
+
+**Tankun's words.** Tankun: "If you actually think deeper, it's less simple than `labels {}`, because you have to know
+every var name of every `proc` you use. And the screenshots just in case you say it like Cyborg. But tbh, IDE can help a
+lot, but that's just not my vibe rn." Asked "`labels {amount as by}`, and a label only where the `proc` asks for one?",
+the owner chose: "Y, and is `_` required for var yet?"
