@@ -178,6 +178,8 @@ Two jobs are exceptions, named here and written with no mark, as in Wax (Wax D23
 
 **Tankun's words.** The design session offered Wax's bracket rule as it stands. Tankun: "Y, take Wax's bracket rule"
 
+(Changed by D10: `[ ]` narrows down which one, and can also stand in front of a type, as `[3] Int` and `[Text] Int`.)
+
 ## D7. `=` makes a name for good, `<-` makes and changes one that can change, and the type follows the name
 
 2026-12-22.
@@ -256,3 +258,54 @@ end
 
 **Tankun's words.** Tankun: "`edit` or `mut`" Tankun: "Would `mut` there mean the same as **our** `mut`?" Asked "So keep
 `mut` for names and `edit` for parameters?", the owner chose: "Y"
+
+## D10. `[ ]` narrows down which one, after something or in front of a type
+
+2026-12-22.
+
+**Chosen.**
+
+> **`[ ]` narrows down which one.**
+>
+> 1. **After something, it's labelled:** `xs[pos: 1]`, `Float[unit: secs]`. This is the house rule, the same as Wax and
+>    Cyborg.
+> 2. **In front of a type, it has a space and no label:** `[3] Int`, `[Text] Int`. This is Friend's speciality, and it
+>    says how you'll find each one.
+
+```
+// which Int? the one for that Text
+scores [Text] Int
+
+// which one in scores? the one for "A"
+scores[key: "A"]
+
+// refused: no label
+scores["A"]
+
+// refused: it narrows nothing, so it's {1, 2, 3}
+[1, 2, 3]
+```
+
+So `[3] Int` is an array of 3, and `[Text] Int` a map from `Text` to `Int`. This changes D6's wording for `[ ]`; the
+other brackets stay as D6 has them.
+
+**Not decided.** How a list is written: an empty `[ ]`, as in `[] Int`, narrows nothing. Whether `Array<Int>[len: 3]`
+stays beside `[3] Int`.
+
+**Weighed.**
+- D6's rule alone, "right after something, which one exactly, always labelled", with arrays and maps as generics,
+  `Array<Int>[len: 3]` and a map of two types. `[3] Int` and `[Text] Int` are shorter, read left to right when nested,
+  and are the shape Go programmers know, `[3]int` and `map[string]int`.
+- The cost, which made Flint turn these forms down (Flint D38): an array and a map are written unlike any other generic
+  type.
+- Umbrellas the design session tried first: "the left gives you the right" and "what you pick with", which fit almost
+  anything, and "places in a list, array or map", which threw out a type's settings, as `Float[unit: secs]`.
+
+**Why this won.** One rule covers both forms, and it's the house rule's own idea, used from the other side: `xs[pos: 1]`
+asks which item, and `[Text] Int` asks which `Int`.
+
+**Tankun's words.** Settled in Cyborg's design session, where Tankun took it, and checked against that session's
+transcript. The two forms and the space are Tankun's idea; the wording is that session's. Tankun: "I wanted it to be
+basically the same as Wax's `[]` + its own specialty changing the rule. There should be an umbrella that allows `[Text]
+Int` shit alongside Wax/Cyborg's  `[]` rule" Asked "Is that the umbrella you wanted?", the owner chose: "Y, send it to
+Wax Design Claude"
