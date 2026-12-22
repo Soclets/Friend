@@ -383,3 +383,46 @@ end
 **Tankun's words.** Tankun: "`) Int` could be read as the `proc`'s type/ret_ty. And we could just say a ty after a brack
 means return or an ubrella like out" Tankun: "`proc` has multiple types, though" Asked "`proc`, with what comes out
 written after the `( )`?", the owner chose: "Y"
+
+## D13. A procedure lists how it can fail, and every call says what happens then
+
+2026-12-22.
+
+**Chosen.**
+
+> **A procedure lists how it can fail, and every call has to say what happens then.**
+
+```
+proc load_level(name Text) Level ! {not_found, broken}
+    if not exists(name)
+        fail not_found
+    end
+    return read(name)?
+end
+
+// use another value instead
+level _ = load_level("cave") ?? default_level()
+
+// pass the failure up to the caller
+level _ = load_level("cave")?
+
+// refused: it can fail, and nothing says what happens
+level _ = load_level("cave")
+```
+
+- **`! {…}` lists the failures** on the procedure's first line, after what comes out (D12), in `{ }` since they're a
+  list of parts (D6).
+- **`fail name` fails on purpose.**
+- **`?` passes a failure up, and `??` gives a value to use instead.**
+
+These are Wax's words for them (Wax D44, D84, D232).
+
+**Not decided.** Whether a failure can carry details, as Go's errors carry a message. How each failure is handled
+separately, and Wax's `ignore`, `crash`, `otherwise` and handlers.
+
+**Weighed.**
+- Go's error values, checked by hand. `if err != nil` follows almost every call, the case goal 1 (D2) names as simple
+  starting to feel bad, and `level, _ := …` throws an error away with nothing refusing it (goal 4).
+
+**Tankun's words.** Asked "Start from that rule, with `! {…}`, `fail`, `?` and `??`?", the owner chose: "Y, does Friend
+have marked exceptions?"
