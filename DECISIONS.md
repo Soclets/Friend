@@ -499,3 +499,37 @@ fail broken
 - The cost: a part added later changes the procedure's first line, and code that handles that failure may change too.
 
 **Tankun's words.** Asked "Let failures carry parts like that?", the owner chose: "Y"
+
+## D16. After `otherwise`, every failure gets its own `case`
+
+2026-12-22.
+
+**Chosen.**
+
+> **After `otherwise`, every failure in the list gets its own `case`.**
+
+```
+level _ = load_level("cave") otherwise
+    case not_found
+        instead default_level()
+    case broken{line}
+        show("bad tile on line #{line}")
+        return
+end
+```
+
+- **`case broken{line}` takes the part out** (D15), so `line` can be used inside that case.
+- **`instead` gives a value in place of the one that never came,** and the code carries on. `return` or `fail` leaves
+  the procedure.
+- **A failure with no `case` is refused,** so when a procedure gains a new failure, every `otherwise` that doesn't cover
+  it is found before the program runs.
+
+These are Wax's words (Wax D22, D157), from Unio.
+
+**Not decided.** Wax's `ignore` and `crash` after `??`, and handlers.
+
+**Weighed.**
+- Go's `if errors.Is(err, …)`. Nothing says when a case is missing, or when a call gains a new error.
+- The cost: `otherwise` and `instead` are two more words to learn.
+
+**Tankun's words.** Asked "Take `otherwise`, with a `case` for every failure?", the owner chose: "Y"
