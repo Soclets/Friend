@@ -211,3 +211,21 @@ for the other. `:` is left with one job, naming a value, as `by: 5` and `Enemy{n
 
 **Tankun's words.** Their sketch, has code. Asked "Take it for Friend, with `mut x _ = 0` and `x _ <- 0` refused, and a
 space required on both sides of `<-`?", the owner chose: "Y"
+
+## D8. Every block closes with plain `end`
+
+2026-12-22.
+
+**Chosen.** A block closes with `end` and nothing after it, whatever opened it. `{ }` can't close one, since it means a
+list of parts (D6).
+
+**Weighed.**
+- `end` with the word that opened the block, as `end if` and `end proc`, and a procedure's name too, as `end proc
+  heal_party`. It says what just closed, and finds a missing `end` at once. But every block gets longer, a two-line one
+  included, and a name there has to change with the procedure's. Indentation already shows what closes, and an editor
+  can show the name beside `end`, as Wax's does (Wax D102, D208).
+
+**Not decided.** Whether indentation is required, as in Wax, which would also find a missing `end`.
+
+**Tankun's words.** Tankun: "Show me the named end ver" Tankun: "You forgot `proc` in name?" Asked "Keep plain `end`?",
+the owner chose: "plain"
