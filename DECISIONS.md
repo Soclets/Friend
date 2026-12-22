@@ -387,6 +387,9 @@ end
 means return or an ubrella like out" Tankun: "`proc` has multiple types, though" Asked "`proc`, with what comes out
 written after the `( )`?", the owner chose: "Y"
 
+(Changed by D22: a procedure that takes nothing has no `( )` on its first line, so what comes out is the type at the end of
+that line, as `proc roll_dice Int`.)
+
 ## D13. A procedure lists how it can fail, and every call says what happens then
 
 2026-12-22.
@@ -658,6 +661,8 @@ keeps its `()`, as here, or is written bare, as in Wax.
 
 **Tankun's words.** Asked "Methods inside their type, called only with `|>`?", the owner chose: "Y"
 
+(Settled by D22: a method with nothing else to take is written bare, as `goblin |> is_alive`.)
+
 ## D20. A parameter is labelled only if its `proc` says so, on a `labels` line
 
 2026-12-22.
@@ -736,3 +741,52 @@ This is Cyborg's rule too (its D495), and Flint's (Flint D8).
 
 **Tankun's words.** Tankun: "Not what I meant (I meant `x <- _ + 1`), but whatever. And also, aren't you Wax Design
 Claude. Don't you know the reason why Wax has `: _`?" Asked "Require `_` there?", the owner chose: "Y"
+
+## D22. A disambiguator is written only where a form could be read two ways, and then always
+
+2026-12-22.
+
+**Chosen.**
+
+> **A form gets a disambiguator only if it could be read two ways and nothing else in it says which. Then it's always
+> written in that form.**
+
+A form is a way of writing something, not one particular line. A disambiguator breaks no rule, so it isn't `#` (D14):
+`#` is written however obvious a broken rule is, and a disambiguator only where there really are two readings.
+
+What follows for an empty `( )`:
+
+| Form | Two ways to read it? | `( )` with nothing in it |
+|---|---|---|
+| a plain call, `roll_dice()` | yes: run it, or hand it over | always |
+| after `|>`, `goblin |> is_alive` | no, `|>` says run it | never |
+| a `proc` line, `proc roll_dice Int` | no, `proc` says it's being made | never |
+
+```
+proc roll_dice Int
+    return random(from: 1, to: 6)
+end
+
+// a program starts here, and takes something only if it's written
+proc.main
+    // runs it
+    roll _ = roll_dice()
+
+    // hands over the procedure itself
+    repeat(roll_dice, times: 10)
+end
+```
+
+- **A program starts at `proc.main`,** the main kind of procedure. It has no `( )` unless it takes something, as
+  `proc.main(args List<Text>)`.
+- **What comes out is the type at the end of a `proc` line,** with or without a `( )` before it (D12).
+
+**Weighed.**
+- "Every should follow, if one used disambiguator", as Tankun first had it for Flint (Flint D2). It would put `( )` on
+  `goblin |> is_alive` too, where `|>` already says it runs.
+- `main` as an ordinary procedure with a special name, as in Go, which a reader is expected to know.
+- The cost: `proc roll_dice Int` and `roll_dice()` don't match.
+
+**Tankun's words.** Tankun: "That's what a disambiguator is, remember? Or is that from Cyborg?" Tankun: "The rule may
+need sharpening, because `|>` there is already another disambiguator for bare `is_alive` running." Tankun: "No, I meant
+the disambiguator rule itself needs sharpening" Asked "Take that as the disambiguator rule?", the owner chose: "Y"
