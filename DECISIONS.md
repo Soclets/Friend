@@ -466,3 +466,36 @@ guessed. It matches Cyborg (its D490, D501, D502) and Flint (Flint D3, D5).
 
 **Tankun's words.** Tankun: "So, we need a rule for exceptions, then. How can they be excempt" Tankun: "Ask Cyborg on
 what are marked exceptions actually  for" Asked "Mark exceptions with `#`, under that rule?", the owner chose: "Y"
+
+## D15. A failure can carry parts, listed in `! {…}`
+
+2026-12-22.
+
+**Chosen.**
+
+> **A failure can carry parts, and anything listed in `! {…}` shows what they are.**
+
+```
+proc load_level(name Text) Level ! {not_found, broken{line Int}}
+    if not exists(name)
+        fail not_found
+    end
+    return read(name)?
+end
+
+// allowed
+fail broken{line: 12}
+
+// refused: broken needs its line
+fail broken
+```
+
+`{ }` does its own job here, listing parts (D6), so it needs no `#` (D14). A failure with nothing to say stays a name.
+
+**Weighed.**
+- Failures as names only, as in Wax. A server's log needs to say which file or line, and code may need it too.
+- A message in every failure, as Go's errors have. The useful part ends up inside a sentence, as `"cave.lvl:12: bad
+  tile"`, and code has to search the text for it.
+- The cost: a part added later changes the procedure's first line, and code that handles that failure may change too.
+
+**Tankun's words.** Asked "Let failures carry parts like that?", the owner chose: "Y"
