@@ -533,3 +533,36 @@ These are Wax's words (Wax D22, D157), from Unio.
 - The cost: `otherwise` and `instead` are two more words to learn.
 
 **Tankun's words.** Asked "Take `otherwise`, with a `case` for every failure?", the owner chose: "Y"
+
+## D17. There's no `nil`: a value that might not be there is a `Maybe`
+
+2026-12-22.
+
+**Chosen.**
+
+> **There's no `nil`. A value that might not be there says so in its type, with `Maybe`.**
+
+```
+proc nearest_enemy() Maybe<Enemy>
+
+// always a real Enemy, with a spare if there was none
+enemy _ = nearest_enemy() ?? training_dummy()
+
+// refused: it might not be there
+nearest_enemy().hp <- _ - 5
+```
+
+- **A type without `Maybe` always holds a real value,** so it never needs checking.
+- **`??` gives a value to use instead,** as it does for a failure (D13).
+
+**Not decided.** How the value is taken out of a `Maybe` when there's one and something else is done when there isn't.
+
+**Weighed.**
+- Go's `nil`. A pointer, map or interface can be `nil` with nothing in its type saying so, and using it can crash the
+  program (goal 4, D2).
+- The cost: a value has to be taken out before it's used, and a translator that can't tell whether a Go pointer may be
+  `nil` has to write `Maybe`.
+
+This is Wax's answer too (Wax D38), and Flint's (Flint D24).
+
+**Tankun's words.** Asked "No `nil`, and `Maybe<Enemy>` for something that might not be there?", the owner chose: "Y"
