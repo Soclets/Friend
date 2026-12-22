@@ -229,3 +229,30 @@ list of parts (D6).
 
 **Tankun's words.** Tankun: "Show me the named end ver" Tankun: "You forgot `proc` in name?" Asked "Keep plain `end`?",
 the owner chose: "plain"
+
+## D9. `mut` is only for names, and a parameter is never `mut`
+
+2026-12-22.
+
+**Chosen.** `mut` means one thing, that a name can change (D7), and says nothing about anyone else's value. A parameter
+whose change reaches the caller is `edit` (D4), and `mut` on a parameter is refused. A procedure that wants a number of
+its own to change makes a name for it:
+
+```
+proc count_down(from Int)
+    mut n _ <- from
+    while n > 0
+        show(n)
+        n <- _ - 1
+    end
+end
+```
+
+**Weighed.**
+- `mut` on the parameter and `edit` at the call. The parameter is a declaration, so `mut` wouldn't be out of place, as
+  it is at a call (D4), but by D7 `mut hp Int` says only that the procedure's own `hp` can change, as Rust's `mut hp:
+  i32` does. Making it reach the caller would give `mut` two meanings.
+- Wax has `mut` on parameters for this (Wax D225), with no memory words of its own to tell the two apart.
+
+**Tankun's words.** Tankun: "`edit` or `mut`" Tankun: "Would `mut` there mean the same as **our** `mut`?" Asked "So keep
+`mut` for names and `edit` for parameters?", the owner chose: "Y"
