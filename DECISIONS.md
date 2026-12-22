@@ -309,3 +309,36 @@ transcript. The two forms and the space are Tankun's idea; the wording is that s
 basically the same as Wax's `[]` + its own specialty changing the rule. There should be an umbrella that allows `[Text]
 Int` shit alongside Wax/Cyborg's  `[]` rule" Asked "Is that the umbrella you wanted?", the owner chose: "Y, send it to
 Wax Design Claude"
+
+## D11. A list is `List<Int>`, with an optional limit, `[len.max: 10]`
+
+2026-12-22.
+
+**Chosen.**
+
+```
+names List<Text> = {"Mia", "Bo"}
+
+// at most 10 items
+mut bag List<Text>[len.max: 10] <- {}
+
+// refused before it runs: 3 items, limit 2
+tiny List<Text>[len.max: 2] = {"a", "b", "c"}
+```
+
+- **A list is a generic type,** `List<Int>`, and grows as it needs to unless it has a limit.
+- **`[len.max: 10]` limits it,** as in Wax (Wax D73), by D10's labelled form. Adding past the limit is the failure
+  `full`, which has to be handled, and a literal that's too long is refused.
+- **The limit is part of the type.** A list goes into a limit at least as big, or into none, and into a smaller one it
+  can fail with `full`.
+
+**Not decided.** How a failure is written and handled. Whether other types take bounds, as `Int[min: 0]` in Wax.
+
+**Weighed.**
+- `[] Int`, which the design session brought in from Go's `[]int`. An empty `[ ]` narrows nothing, so D10 refuses it.
+  The cost is that a list looks unlike an array, `[3] Int`, and Go programmers will type `[]` from habit.
+- No limits, as in Go, where a slice always grows. A server's queue with no limit can use up its memory, and checking
+  the length is left to whoever adds to it.
+
+**Tankun's words.** Tankun: "Wait, why is `[] Int` was possible?" Tankun: "Stll short, I guess. Anyways, can Friend put
+bounds on ls like Wax yet?" Asked "Lists as `List<Int>`, with an optional `[len.max: 10]`?", the owner chose: "Y"
