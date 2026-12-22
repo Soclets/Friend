@@ -702,3 +702,37 @@ The `labels` line is the first in the body, each pair written `parameter as labe
 every var name of every `proc` you use. And the screenshots just in case you say it like Cyborg. But tbh, IDE can help a
 lot, but that's just not my vibe rn." Asked "`labels {amount as by}`, and a label only where the `proc` asks for one?",
 the owner chose: "Y, and is `_` required for var yet?"
+
+## D21. When a change reads the thing it's changing, that's written `_`
+
+2026-12-22.
+
+**Chosen.**
+
+> **When a change reads the thing it's changing, that's written `_`.**
+
+```
+// allowed
+hp <- _ - 1
+enemies[pos: i].hp <- _ - 5
+
+// refused: write `_`
+hp <- hp - 1
+```
+
+So a name written out on the right is always a different one from the one on the left. The refusal gives the `_` form as
+its fix.
+
+A new name still needs its type, or `_` for the one Friend assumes (D7). The design session proposed dropping that `_`,
+since `=` and `<-` already tell making from changing, and took it back: leaving something out should never quietly mean
+"work it out", which is Tankun's reason in Wax (Wax D209).
+
+**Weighed.**
+- Allowing both, as Wax does. In `enemies[pos: i].hp <- enemies[pos: j].hp - 5` nothing would say whether `j` was meant
+  or mistyped.
+- The cost: `hp = hp - 1` is what most languages write, so people will type the name first.
+
+This is Cyborg's rule too (its D495), and Flint's (Flint D8).
+
+**Tankun's words.** Tankun: "Not what I meant (I meant `x <- _ + 1`), but whatever. And also, aren't you Wax Design
+Claude. Don't you know the reason why Wax has `: _`?" Asked "Require `_` there?", the owner chose: "Y"
