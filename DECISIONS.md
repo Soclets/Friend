@@ -180,6 +180,9 @@ Two jobs are exceptions, named here and written with no mark, as in Wax (Wax D23
 
 (Changed by D10: `[ ]` narrows down which one, and can also stand in front of a type, as `[3] Int` and `[Text] Int`.)
 
+(Changed by D14: the two exceptions are marked, as `#(a + b) * 2` and `"#{goblin.hp} hp"`. Examples from before D14 leave the mark
+out.)
+
 ## D7. `=` makes a name for good, `<-` makes and changes one that can change, and the type follows the name
 
 2026-12-22.
@@ -426,3 +429,40 @@ separately, and Wax's `ignore`, `crash`, `otherwise` and handlers.
 
 **Tankun's words.** Asked "Start from that rule, with `! {…}`, `fail`, `?` and `??`?", the owner chose: "Y, does Friend
 have marked exceptions?"
+
+## D14. A symbol always does its own job, and doing another is marked `#`
+
+2026-12-22.
+
+**Chosen.**
+
+> **A symbol always does its own job. Where one does another job, it's marked `#`, and that's allowed only when nothing
+> else already does that job.**
+
+```
+// ( ) is what a procedure takes, so grouping is marked
+total _ = #(a + b) * 2
+
+// { } lists parts, so filling in text is marked
+show("#{hp} left")
+
+// refused, mark or no mark: {1, 2, 3} already does this
+#[1, 2, 3]
+```
+
+Those two are the only exceptions, and each one is named here in the design. This changes D6, which left them unmarked.
+
+**Weighed.**
+- No mark, as in Wax (Wax D230) and D6. The design session's reason was that everyone already reads `(a + b)` right,
+  which is the reason goal 3 (D2) turns down. Wax left them unmarked because it's a scripting language.
+- "You can tell the two apart by where they stand", which the design session first proposed as part of the rule. The
+  mark isn't there because a reader would trip, but because a rule was broken, so that every symbol with no mark can be
+  trusted. That reason is Tankun's, given for Cyborg (its D501, D502).
+- The cost: a `#` on every group of maths and every value in text, both common, where Go programmers will leave it out
+  at first. There's one fix each time, so the refusal can give it.
+
+**Why this won.** Nobody has to know a list of exceptions to trust what they read, so syntax they've never seen can be
+guessed. It matches Cyborg (its D490, D501, D502) and Flint (Flint D3, D5).
+
+**Tankun's words.** Tankun: "So, we need a rule for exceptions, then. How can they be excempt" Tankun: "Ask Cyborg on
+what are marked exceptions actually  for" Asked "Mark exceptions with `#`, under that rule?", the owner chose: "Y"
