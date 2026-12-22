@@ -177,3 +177,37 @@ Two jobs are exceptions, named here and written with no mark, as in Wax (Wax D23
 **Not decided.** How a type is written beside a name, as Wax's spaced ` : `, and which labels Friend's `[ ]` takes.
 
 **Tankun's words.** The design session offered Wax's bracket rule as it stands. Tankun: "Y, take Wax's bracket rule"
+
+## D7. `=` makes a name for good, `<-` makes and changes one that can change, and the type follows the name
+
+2026-12-22.
+
+**Chosen.**
+
+```
+max_hp Int = 30
+name _ = "Gob"
+mut hp _ <- 30
+hp <- 20
+```
+
+- **A name is made with its type after it,** as in Go, or with `_` for the type Friend assumes from the value.
+- **`=` says what a name is, for good. `<-` puts a value into a name that can change,** where a `mut` name is made and
+  wherever it, or a part of it, is changed.
+- **Mismatches are refused:** `mut x _ = 0`, and `x _ <- 0` with no `mut`.
+- **`<-` has a space on each side,** so `hp <-5` is refused, and `hp < -5` compares.
+
+A line that makes a name always has a type or `_`, and a line that changes one never does, so neither can be mistaken
+for the other. `:` is left with one job, naming a value, as `by: 5` and `Enemy{name: "Gob"}`.
+
+**Not decided.** How goroutines send values to each other, since Go's `<-` for channels now means something else.
+
+**Weighed.**
+- Wax's way, `mut hp : _ = 30` and `hp = 20`, which the design session proposed. `=` would both say what a name is and
+  change it. Wax moved to `<-` too (Wax D237), as Cyborg already had (its D495), and both keep a ` : ` before the type.
+- Go's `:=` to make and `=` to change, one character apart. Mixing them up in a block quietly makes a second name.
+- No `mut`, since `<-` already shows it. `hp _ <- 30` and `hp _ = 30` would again differ by one symbol.
+- `immut` on names that never change, as Cyborg has (its D499). `=` already says it, against goal 1 (D2).
+
+**Tankun's words.** Their sketch, has code. Asked "Take it for Friend, with `mut x _ = 0` and `x _ <- 0` refused, and a
+space required on both sides of `<-`?", the owner chose: "Y"
