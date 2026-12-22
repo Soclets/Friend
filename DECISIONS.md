@@ -342,3 +342,44 @@ tiny List<Text>[len.max: 2] = {"a", "b", "c"}
 
 **Tankun's words.** Tankun: "Wait, why is `[] Int` was possible?" Tankun: "Stll short, I guess. Anyways, can Friend put
 bounds on ls like Wax yet?" Asked "Lists as `List<Int>`, with an optional `[len.max: 10]`?", the owner chose: "Y"
+
+## D12. A procedure is `proc`, and a type after its `( )` is what comes out
+
+2026-12-22.
+
+**Chosen.**
+
+> **A type after `( )` is what comes out.**
+
+```
+// an Int comes out
+proc double(n Int) Int
+    return n * 2
+end
+
+// nothing comes out, so there's no type
+proc heal(edit goblin Enemy, by Int)
+    goblin.hp <- _ + by
+end
+
+// refused: it gives back a Text, but nothing says so
+proc greet(name Text)
+    return "Hi, {name}"
+end
+```
+
+- **The word is `proc`,** for procedure, whether or not anything comes out.
+- **Parameters are written like any name,** the name and then its type (D7), with `edit` in front where the caller's
+  value may change (D4).
+
+**Weighed.**
+- `func`, Go's word. In maths a function always gives something back, and `heal` only does something (goal 3, D2). The
+  cost is that Go programmers will type `func` from habit, and the refusal can offer `proc`.
+- `->` before the result type, as Wax and Cyborg write it. It would be the only mark in front of a type in Friend, which
+  puts none before a name's (D7).
+- "A type says what the thing before it is", which the design session tried as the rule. `double` isn't an `Int`: it
+  takes one and gives one. What comes out of its `( )` is.
+
+**Tankun's words.** Tankun: "`) Int` could be read as the `proc`'s type/ret_ty. And we could just say a ty after a brack
+means return or an ubrella like out" Tankun: "`proc` has multiple types, though" Asked "`proc`, with what comes out
+written after the `( )`?", the owner chose: "Y"
