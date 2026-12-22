@@ -782,8 +782,8 @@ end
 - **What comes out is the type at the end of a `proc` line,** with or without a `( )` before it (D12).
 
 **Weighed.**
-- "Every should follow, if one used disambiguator", as Tankun first had it for Flint (Flint D2). It would put `( )` on
-  `goblin |> is_alive` too, where `|>` already says it runs.
+- Every form having one as soon as one form needs it, as Tankun first had it for Flint (quoted in Flint D2). It would
+  put `( )` on `goblin |> is_alive` too, where `|>` already says it runs.
 - `main` as an ordinary procedure with a special name, as in Go, which a reader is expected to know.
 - The cost: `proc roll_dice Int` and `roll_dice()` don't match.
 
