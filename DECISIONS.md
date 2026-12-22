@@ -613,3 +613,47 @@ These are Wax's words (Wax D27, D36, D37).
 - Go's way of faking a `one_of`, an interface with a type switch. Nothing says when a case is missed.
 
 **Tankun's words.** Asked "`record` and `one_of`, with `match` covering every case?", the owner chose: "Y"
+
+## D19. Methods live inside their type, and are called only with `|>`
+
+2026-12-22.
+
+**Chosen.**
+
+> **`|>` passes the value on its left into the procedure on its right.**
+
+```
+record Enemy
+    name Text
+    hp Int
+
+    proc is_alive(enemy Enemy) Bool
+        return enemy.hp > 0
+    end
+
+    proc hurt(edit enemy Enemy, by Int)
+        enemy.hp <- _ - by
+    end
+end
+
+if goblin |> is_alive()
+    edit goblin |> hurt(by: 5)
+end
+```
+
+- **A method is a `proc` inside its `record` or `one_of`,** and its first parameter is the value it works on.
+- **It's called only with `|>`,** so two types can each have a `hurt`, and the value on the left says which is meant.
+- **`edit` goes in front of the value where the method may change it,** as at any call (D4).
+- **`.` only gets a part,** as `goblin.hp`.
+
+This is Wax's `|>` (Wax D233) and Flint's (Flint D37), with `edit` added.
+
+**Not decided.** Whether `|>` can chain plain procedures, as Wax's slides do. Whether a method with nothing else to take
+keeps its `()`, as here, or is written bare, as in Wax.
+
+**Weighed.**
+- `goblin.hurt(5)`, as Go and most languages write it. `.` would mean both getting a part and doing something, and in Go
+  nothing at the call shows whether `goblin` may change.
+- The cost: `|>` looks strange at first, and `edit goblin |> hurt(by: 5)` is longer.
+
+**Tankun's words.** Asked "Methods inside their type, called only with `|>`?", the owner chose: "Y"
