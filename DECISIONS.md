@@ -566,3 +566,50 @@ nearest_enemy().hp <- _ - 5
 This is Wax's answer too (Wax D38), and Flint's (Flint D24).
 
 **Tankun's words.** Asked "No `nil`, and `Maybe<Enemy>` for something that might not be there?", the owner chose: "Y"
+
+## D18. A `record` has all of its parts, and a `one_of` is one of its cases
+
+2026-12-22.
+
+**Chosen.**
+
+> **A `record` has all of its parts. A `one_of` is one of its cases.**
+
+```
+record Enemy
+    name Text
+    hp Int
+end
+
+one_of Event
+    hurt{amount Int}
+    healed{amount Int}
+    died
+end
+
+goblin _ = Enemy{name: "Gob", hp: 30}
+
+match event
+    case hurt{amount}
+        show("took #{amount}")
+    case healed{amount}
+        show("got #{amount} back")
+    case died
+        show("gone")
+end
+```
+
+- **Parts are written like any name,** the name and then its type (D7), and values are made with `{ }` (D6).
+- **`match` reads a `one_of`, and must have a `case` for every one,** as `otherwise` must for failures (D16).
+- **`Maybe` (D17) is a `one_of` with two cases,** `some{value}` and `none`, so `match` takes the value out of it.
+
+These are Wax's words (Wax D27, D36, D37).
+
+**Not decided.** How a `one_of`'s value is written where its type isn't clear, as Wax's `Event.hurt{amount: 5}`. Methods.
+
+**Weighed.**
+- `struct`, Go's word. It's short for "structure", which could mean anything; a record is a set of facts about one
+  thing (goal 3, D2).
+- Go's way of faking a `one_of`, an interface with a type switch. Nothing says when a case is missed.
+
+**Tankun's words.** Asked "`record` and `one_of`, with `match` covering every case?", the owner chose: "Y"
