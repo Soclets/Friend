@@ -790,3 +790,87 @@ end
 **Tankun's words.** Tankun: "That's what a disambiguator is, remember? Or is that from Cyborg?" Tankun: "The rule may
 need sharpening, because `|>` there is already another disambiguator for bare `is_alive` running." Tankun: "No, I meant
 the disambiguator rule itself needs sharpening" Asked "Take that as the disambiguator rule?", the owner chose: "Y"
+
+## D23. Each kind of loop has its own word: `for` counts, `for_each` goes through items, `while` repeats
+
+2026-12-22.
+
+**Chosen.**
+
+> **Each kind of loop has its own word.**
+
+```
+// count, up to and including the 3
+for i from 1 to 3
+    show("round #{i}")
+end
+
+// count, stopping before the 3
+for i from 0 before 3
+    show("#{i}")
+end
+
+// go through items
+for_each name in names
+    show(name)
+end
+
+// repeat while something's true
+while hp > 0
+    hp <- _ - 1
+end
+```
+
+- **The first number of a `for` is always written,** so counting has no base of its own. `step_by` counts by something
+  else, as `for i from 10 to 0 step_by -2`.
+- **A loop's name can't be changed inside it,** since it isn't `mut` (D7).
+- **`while true` goes on forever,** with no word of its own.
+- **There's no `range`.** A short list is written out, as `{1, 2, 3}`, and a long one is built by a loop.
+
+These are Wax's loops (Wax D146, D172).
+
+**Not decided.** Leaving a loop early.
+
+**Weighed.**
+- `for` for everything, as in Go: one word with four jobs, against goal 3 (D2).
+- `for.each`. `.` goes to a part or a kind of what's before it, as `goblin.hp` and `proc.main`, and `for_each` isn't a
+  kind of `for`: it doesn't count.
+- `for i in range(…)`, as in Python. `in` goes through items, which is `for_each`'s job, and a reader has to know
+  whether the last number is included.
+
+**Tankun's words.** Tankun: "`for_each` or `for.each`" Tankun: "No `in range()`?" Tankun: "What abt the `for` base?"
+Asked "Take the whole set: `for … from … to` or `before`, `for_each`, `while`, and `pos` from 1 with `offset` from 0?",
+the owner chose: "Y, and should we switch Wax to this?"
+
+## D24. `pos:` counts places from 1, and `offset:` counts steps from the start, from 0
+
+2026-12-22.
+
+**Chosen.**
+
+> **`pos:` counts places, from 1. `offset:` counts steps from the start, from 0.**
+
+```
+names List<Text> = {"Mia", "Bo", "Cy"}
+
+// both are "Mia"
+names[pos: 1]
+names[offset: 0]
+
+for_each name at pos i in names
+    show("#{i}. #{name}")
+end
+```
+
+`[ ]` after something always has a label (D10), so the label says how it's counted, and Friend needs no base. A place
+that isn't there, as `names[pos: 0]`, stops the program at that line. These are Wax's labels (Wax D22, D66).
+
+**Weighed.**
+- One base for everything, from 0 as in Go or from 1. A bare number gives no sign of which, and mixing them up is where
+  most off-by-one mistakes come from.
+- The cost: two ways to reach one item. `offset:` suits maths, and lets a translator turn Go's `xs[i]` into
+  `xs[offset: i]` with every number unchanged.
+
+**Tankun's words.** Tankun: "Is Friend one-based of zero-based?" Asked "Take the whole set: `for … from … to` or
+`before`, `for_each`, `while`, and `pos` from 1 with `offset` from 0?", the owner chose: "Y, and should we switch Wax to
+this?"
