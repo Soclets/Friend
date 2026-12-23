@@ -1067,3 +1067,44 @@ has one job, and it's one key with no shift.
 think it could be confused with a `goblin` module. So, any ways to do `goblin.hp` without a dot?" Asked "Take
 `goblin'hp`?", the owner chose: "No one would misread it as char. Hm. I think it's good. We'll have to change Wax's too, I
 thin"
+
+## D30. A symbol that uses its pieces' meanings needs them to mean that everywhere
+
+2026-12-23.
+
+**Chosen.**
+
+> **If a symbol's meaning uses the meaning of its pieces, each piece must mean that wherever else it's used. If it
+> doesn't, the pieces mean nothing in it. Either way, a piece doesn't have to exist by itself.**
+
+The test is to say the symbol in words, and see whether a piece shows up in what was said.
+
+| Symbol | In words | Uses its pieces? | So |
+|---|---|---|---|
+| `!=` | "not equal" | yes, `!` as "not" and `=` as "equal" | refused: `!` lists failures (D13), and `=` makes a name (D7) |
+| `>=` | "greater or equal" | yes | refused: `=` isn't "equal" |
+| `<-` | "put into" | no | fine, and it's neither less than nor minus |
+| `\|>` | "pass along" | no | fine, with no `\|` in Friend |
+| `??` | "or else use" | no | fine |
+
+- **A pair is a symbol of its own,** as `" "` and `( )` are, and isn't the single mark it's made of.
+- **It's about pieces.** One symbol wanting two jobs is D14's.
+
+**Not decided.** Friend's comparisons, which can't be `!=`, `>=` or `<=`. Whether a character is written `'a'`, which this
+rule allows beside `goblin'hp` (D29).
+
+**Where it comes from.** Tankun came up with it in Cyborg's design session on 2026-12-17, seeing that `!=` reads as "not
+equal", which makes `!` mean "not", while `! {…}` lists failures. It was never given a number there. Its first wording,
+"read either as one picture or as its parts", didn't say who decides which; saying it in words does.
+
+**Weighed.**
+- No rule, choosing each symbol by feel. `!=` and `! {…}` would both have looked fine, one at a time.
+- The cost: Go programmers type `!=` and `>=` all day.
+
+**Why this won.** It can be checked by anyone, and it explains what Wax had already chosen, `not_eq` and `at_least`. Wax
+takes it too (Wax D260).
+
+**Tankun's words.** Tankun: "Does Friend and Wax have Cyborg's symbol seeing rule, it's related to shit like `->` and `!=`"
+Tankun: "`'a'` is two, though" Tankun: ""If a symbol's meaning uses the meaning of its pieces, those pieces must mean that
+everywhere. If it doesn't, the pieces mean nothing in it." Also, it doesn't force us to have a separate of that piece"
+Asked "Take it like that, for Friend and Wax both?", the owner chose: "Y. And I have another before going back to Wx"
