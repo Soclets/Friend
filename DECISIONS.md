@@ -319,6 +319,9 @@ basically the same as Wax's `[]` + its own specialty changing the rule. There sh
 Int` shit alongside Wax/Cyborg's  `[]` rule" Asked "Is that the umbrella you wanted?", the owner chose: "Y, send it to
 Wax Design Claude"
 
+(Changed by D35: the second half goes. `[ ]` only stands after something, labelled, and an array is `Array<Int>[len: 5]` and
+a map `Map<key: Text, value: Int>`.)
+
 ## D11. A list is `List<Int>`, with an optional limit, `[len.max: 10]`
 
 2026-12-22.
@@ -1280,3 +1283,51 @@ This changes D7, D12 and D22.
 
 **Tankun's words.** Tankun: "Wait, does it break simple?" Tankun: "Or fuck the simple rule, and just make it yk? The Go of
 Soclets type of shit" Asked "Change goal 1 to that, with ` : ` and `->` in?", the owner chose: "Y"
+
+## D35. `[ ]` goes back to the house rule, with `Array<Int>[len: 5]` and `Map<key: Text, value: Int>`
+
+2026-12-23.
+
+**Chosen.**
+
+> **1. `[ ]` goes right after something and says which one exactly, always with a label.**
+>
+> **2. `< >` holds a generic's types. One needs no label, and more than one are all labelled.**
+
+```
+record Enemy
+    slots : Array<Int>[len: 5]
+    loot : List<Int>[len.max: 5]
+    kills : Map<key: Text, value: Int>
+end
+
+enemies[pos: 1]
+kills[key: "orc"]
+
+// refused: nothing before it
+[5] Int
+
+// refused: which is which?
+Map<Text, Int>
+```
+
+- **An array holds exactly so many,** and a list as many as it needs, or up to its limit (D11).
+- **The labels in `< >` have a tight `:`,** since each fills in a place, as `by: 5` does (D34).
+- **`key` in a map's type is the label it's looked up with.**
+
+This takes out the half of D10 that let `[ ]` stand in front of a type, `[5] Int` and `[Text] Int`, and brings back D6's
+rule, which is Wax's (Wax D228, D31).
+
+**Weighed.**
+- `[5] Int` and `[Text] Int`, Tankun's own idea (D10). Shorter, but an array looked unlike a list for no reason a reader
+  could see, and `[ ]` needed a second rule only for these two.
+- `Array` back with maps left as `[Text] Int`. The second rule would stay for one thing.
+- `val` for `value`. It saves two letters, looks cut short beside `key`, makes a variable that never changes in Kotlin and
+  Scala, and Wax has `value`.
+- The cost is length, most of all when nested, as `Map<key: Text, value: List<Enemy>>`.
+
+**Why this won.** Lists, arrays and maps are built the same way: what it is, what's in it, and its limits. It's the family's
+own rule (D33).
+
+**Tankun's words.** Tankun: "So, we'll remove the `[]` rule mod?" Tankun: "I think you mean `Map<labels>`, yk? Like Wx"
+Tankun: "Could just go `val`, tbh" Tankun: "Let me see `value`" Asked "Take those?", the owner chose: "Y"
