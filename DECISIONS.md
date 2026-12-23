@@ -55,6 +55,8 @@ new mem model is safer than taking theirs, though" Asked "Log that?", the owner 
 
 (Changed by D25: Friend has no garbage collector. Go's stays only until the last Go code is translated.)
 
+(Changed by D33: the first goal is now being the Go of Soclets, and simple is preferred without a veto.)
+
 ## D3. Where Go would quietly share a value, Friend asks for `copy` or `give`
 
 2026-12-21.
@@ -218,6 +220,8 @@ for the other. `:` is left with one job, naming a value, as `by: 5` and `Enemy{n
 
 **Tankun's words.** Their sketch, has code. Asked "Take it for Friend, with `mut x _ = 0` and `x _ <- 0` refused, and a
 space required on both sides of `<-`?", the owner chose: "Y"
+
+(Changed by D34: a spaced ` : ` stands before the type, as `max_hp : Int = 30` and `mut hp : _ <- 30`.)
 
 ## D8. Every block closes with plain `end`
 
@@ -391,6 +395,8 @@ written after the `( )`?", the owner chose: "Y"
 
 (Changed by D22: a procedure that takes nothing has no `( )` on its first line, so what comes out is the type at the end of
 that line, as `proc roll_dice Int`.)
+
+(Changed by D34: `->` stands before what comes out, as `proc double(n : Int) -> Int`.)
 
 ## D13. A procedure lists how it can fail, and every call says what happens then
 
@@ -793,6 +799,8 @@ end
 need sharpening, because `|>` there is already another disambiguator for bare `is_alive` running." Tankun: "No, I meant
 the disambiguator rule itself needs sharpening" Asked "Take that as the disambiguator rule?", the owner chose: "Y"
 
+(Changed by D34: `proc roll_dice -> Int`.)
+
 ## D23. Each kind of loop has its own word: `for` counts, `for_each` goes through items, `while` repeats
 
 2026-12-22.
@@ -1187,7 +1195,8 @@ hp: Int
 - **`!=` and `>=` aren't refused by D30 any more, and aren't taken either.** Their pieces are tight, while Friend's own `!`
   (D13) and `=` (D7) are spaced.
 
-**Not decided.** Whether types are written with ` : `, which this allows and D7 leaves out. Friend's comparisons.
+**Not decided.** Whether types are written with ` : `, which this allows and D7 leaves out (settled by
+D34). Friend's comparisons.
 
 **Weighed.**
 - Leaving spaces out, as the design session argued: a reader sees the same `!` in `!=` and ` ! {…}`. Tankun, who first
@@ -1204,3 +1213,70 @@ hp: Int
 fuck! Wait, would the second work?" Tankun: "Allowed doesn't mean we to take it, though. And wait, honestly? I think I was
 worrying about `!=` and ` ! {}` too much. They're clearly not the same thing. So, maybe that rule will work, but we just have
 to add that we're not forced to use what's allowed" Asked "Take the two, for Friend and Wax both?", the owner chose: "Y"
+
+## D33. Friend is the Go of Soclets, and simple is preferred, without a veto
+
+2026-12-23.
+
+**Chosen.** Goal 1 of D2 becomes:
+
+> **Friend is the Go of Soclets: made for servers, quick to build, easy to ship, and written like its siblings. Simple is
+> preferred, but it doesn't get a veto.**
+
+| | Its job in the family |
+|---|---|
+| Cyborg | loud and explicit, for control over everything |
+| Wax | light scripts inside a game |
+| Friend | servers: many things at once, quick to build, easy to ship |
+
+D2's other four goals stay: easy to move to from Go, clear terms, safer than Go, and about as fast.
+
+**Weighed.**
+- The first goal as it was, "simple, until simple starts to feel bad", used as a gate. It turned away a spaced ` : ` before
+  a type only because the code wasn't provably worse without it.
+- Dropping simple altogether. It keeps Friend from collecting every idea, and it's why Go programmers would come.
+- The cost: "does it fit the family, and does Tankun like it?" is a softer test, so more will get in, and saying no is
+  left to judgement.
+
+**Why this won.** It says what Friend is for, and lets it look like Wax and Cyborg rather than like Go with other words.
+
+**Tankun's words.** Tankun: "Wait, does it break simple?" Tankun: "Or fuck the simple rule, and just make it yk? The Go of
+Soclets type of shit" Asked "Change goal 1 to that, with ` : ` and `->` in?", the owner chose: "Y"
+
+## D34. A type stands after a spaced ` : `, and what comes out after `->`
+
+2026-12-23.
+
+**Chosen.**
+
+```
+record Enemy
+    name : Text
+    hp : Int
+end
+
+proc find(name : Text, enemies : List<Enemy>) -> Maybe<Enemy>
+proc roll_dice -> Int
+proc.main
+
+max_hp : Int = 30
+mut goblin : _ <- load_enemy("gob")?
+```
+
+- **A spaced ` : ` says what type a name, a parameter or a field is.** A tight `:` still gives a value, as `Enemy{hp: 30}`
+  (D7), and one written for the other is refused (D32).
+- **`->` says what comes out of a `proc`,** with or without a `( )` before it, and stands before `! {…}` (D13).
+- **Examples from before D34 leave both out.**
+
+This changes D7, D12 and D22.
+
+**Weighed.**
+- Bare types, as D7 had them and Go does. `enemy Enemy` says the same word twice, and `proc roll_dice Int` reads as if the
+  dice were an `Int`.
+- One tight `:` for both, as in TypeScript. It would need "`:` says what goes in the place before it" as its rule.
+- The costs: a mark on every name, and `hp : Int` and `hp: 30` differ only by a space.
+
+**Why this won.** The name and its type can be told apart at once, and it's how Cyborg writes them.
+
+**Tankun's words.** Tankun: "Wait, does it break simple?" Tankun: "Or fuck the simple rule, and just make it yk? The Go of
+Soclets type of shit" Asked "Change goal 1 to that, with ` : ` and `->` in?", the owner chose: "Y"
