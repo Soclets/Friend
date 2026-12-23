@@ -1108,3 +1108,51 @@ takes it too (Wax D260).
 Tankun: "`'a'` is two, though" Tankun: ""If a symbol's meaning uses the meaning of its pieces, those pieces must mean that
 everywhere. If it doesn't, the pieces mean nothing in it." Also, it doesn't force us to have a separate of that piece"
 Asked "Take it like that, for Friend and Wax both?", the owner chose: "Y. And I have another before going back to Wx"
+
+## D31. A pair is its own symbol, and the first mark always says which one it is
+
+2026-12-23.
+
+**Chosen.**
+
+> **A pair is its own symbol. It isn't the single mark it's made of. You can always tell which one it is at the first
+> mark, without reading on.**
+
+| Single, between two things | Pair, round something |
+|---|---|
+| `hp < 5`, less than | `List<Int>`, a list of Ints |
+| `goblin'hp`, goblin's hp | `'a'`, the character a |
+
+```
+// spaces round it: less than
+hp < 5
+
+// right after a name, no space: a pair
+List<Int>
+
+// refused: it could be either
+hp<5
+```
+
+- **`<` and `>` have a space on each side when they compare, and none in a pair.** The space is what makes the first mark
+  enough, so it's required, not a matter of style.
+- **`'` right after a name is a's b** (D29), and anywhere else it opens a pair.
+- **D14 stands:** a pair and a single mark each do their own job, so neither needs `#`.
+
+**Not decided.** Whether a character is written `'a'`, which this allows. `:` beside a spaced ` : `, one mark that differs
+only by a space.
+
+**Weighed.**
+- Leaving spaces to the writer, as most languages do. Then `a<b` can be either, and something else has to say which.
+- An extra mark where it's unclear, as Rust's `parse::<i32>()`, the "turbofish". It's written in some places and not in
+  others, which D22 doesn't allow.
+- `[ ]` for a generic's types, as Go has it for this reason. `[ ]` has its own job here (D10).
+- The costs: `hp<5` is refused, and a pair that's never closed can look like a single mark, which is refused too.
+
+**Why this won.** Neither the compiler nor a reader ever has to go back and read a line again. Unio D17 had the spaces for
+`<` and `>` only, and this is the reason behind them.
+
+**Tankun's words.** Tankun: "Wait, `<` and `<>` are the same situation as `'` and `''`, and it's diff from `:` and ` :`. So,
+let's take this first." Tankun: ""A pair is its own symbol. It isn't the single mark it's made of."
+I think there has to be a rule (if not already) to stop us from turbofish, which we already solved with require space (which I
+like, but the other langs treat it as a crime)" Asked "Take it like that?", the owner chose: "Y"
