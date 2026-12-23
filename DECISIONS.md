@@ -1109,6 +1109,9 @@ Tankun: "`'a'` is two, though" Tankun: ""If a symbol's meaning uses the meaning 
 everywhere. If it doesn't, the pieces mean nothing in it." Also, it doesn't force us to have a separate of that piece"
 Asked "Take it like that, for Friend and Wax both?", the owner chose: "Y. And I have another before going back to Wx"
 
+(Changed by D32: spaces are part of a symbol, so the pieces of `!=` and `>=` aren't the spaced `!` and `=`. They're allowed
+by this rule, and still not taken.)
+
 ## D31. A pair is its own symbol, and the first mark always says which one it is
 
 2026-12-23.
@@ -1140,7 +1143,7 @@ hp<5
 - **D14 stands:** a pair and a single mark each do their own job, so neither needs `#`.
 
 **Not decided.** Whether a character is written `'a'`, which this allows. `:` beside a spaced ` : `, one mark that differs
-only by a space.
+only by a space (allowed by D32).
 
 **Weighed.**
 - Leaving spaces to the writer, as most languages do. Then `a<b` can be either, and something else has to say which.
@@ -1156,3 +1159,48 @@ only by a space.
 let's take this first." Tankun: ""A pair is its own symbol. It isn't the single mark it's made of."
 I think there has to be a rule (if not already) to stop us from turbofish, which we already solved with require space (which I
 like, but the other langs treat it as a crime)" Asked "Take it like that?", the owner chose: "Y"
+
+## D32. Spaces are part of a symbol, and being allowed isn't being taken
+
+2026-12-23.
+
+**Chosen.**
+
+> **1. A symbol is its marks and the spaces it's written with. If either is different, it's a different symbol, as long as
+> mixing them up is always refused.**
+>
+> **2. Allowed doesn't mean taken. A symbol still has to be the clearest way to say the thing.**
+
+```
+// spaced: what type it is
+hp : Int
+
+// tight: what value it gets
+Enemy{hp: 30}
+
+// refused, with `hp : Int` as the fix
+hp: Int
+```
+
+- **A slip with a space is always refused,** with the right form as the fix. It never quietly means the other one. Where
+  that can't be promised, the two can't both be symbols.
+- **`!=` and `>=` aren't refused by D30 any more, and aren't taken either.** Their pieces are tight, while Friend's own `!`
+  (D13) and `=` (D7) are spaced.
+
+**Not decided.** Whether types are written with ` : `, which this allows and D7 leaves out. Friend's comparisons.
+
+**Weighed.**
+- Leaving spaces out, as the design session argued: a reader sees the same `!` in `!=` and ` ! {…}`. Tankun, who first
+  raised that clash, looked again and found them clearly different, since one stands alone in front of a list and the other
+  is stuck to an `=`.
+- One tight `:` for both, as "`:` says what goes in the place before it". It would fit types without this rule, and was
+  never settled.
+- The cost: D30 will rarely refuse anything now, since a symbol's pieces are always tight, so choosing well is left to the
+  second line.
+
+**Why this won.** A rule says what's possible, and choosing stays with Tankun.
+
+**Tankun's words.** Tankun: "Or... We allow space in that design rule. ` :` should work, and... `!=` and ` ! ` would work too,
+fuck! Wait, would the second work?" Tankun: "Allowed doesn't mean we to take it, though. And wait, honestly? I think I was
+worrying about `!=` and ` ! {}` too much. They're clearly not the same thing. So, maybe that rule will work, but we just have
+to add that we're not forced to use what's allowed" Asked "Take the two, for Friend and Wax both?", the owner chose: "Y"
