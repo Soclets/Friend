@@ -954,3 +954,39 @@ live. How a module is brought in and reached. The design session's list of what 
 **Tankun's words.** Tankun: "Aren't we supposed to translate?" Tankun: "What if some of Go's already fit?" Tankun: "Why is
 `fmt` changed?" Then a question about `printf`, has code. Asked "Take it: what already fits stays, and what breaks one of
 Friend's rules gets changed?", the owner chose: "Y"
+
+## D27. Work that's done and never used is refused, and `unused` marks a throwaway
+
+2026-12-23.
+
+**Chosen.**
+
+> **Work that's done and never used is refused.**
+
+```
+// refused: it worked out a total, and nobody ever looks at it
+total _ = add_up(prices)
+
+// allowed: thrown away on purpose
+unused saved _ = save(game)
+
+// allowed: a proc does nothing until it's called
+proc add_up_old(prices List<Int>) Int
+```
+
+- **A name that's never read is refused, and so is a module that's brought in and never used.**
+- **A `proc` nobody calls is allowed.** The compiler leaves it out of the finished program, and the editor shows it faded.
+- **`unused` in front of a name throws its value away on purpose,** as in Wax (Wax D3) and Flint (Flint D14).
+
+**Not decided.** A call on a line of its own that gives something back, with nothing taking it. How a module is brought in.
+
+**Weighed.**
+- Refusing a `proc` nobody calls too. It's rarely a mistake, as one written before the code that calls it, and it would
+  spread: taking out one call would refuse that `proc`, and then the ones only it called.
+- Go's `_` as a name that throws a value away. `_` already means the one Friend assumes (D7, D21).
+- The cost: a dead `proc` can stay in the code until someone notices it's faded.
+
+**Why this won.** One rule covers names, modules and `proc`s, with no exceptions, and it catches what's usually a mistake.
+
+**Tankun's words.** Tankun: "Is an unused `proc` refused yet?" Asked "Take that rule, with `unused` for throwing something
+away on purpose?", the owner chose: "Y"
