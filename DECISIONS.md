@@ -921,3 +921,36 @@ in the background.
 
 **Tankun's words.** Tankun: "What no. Wdym Friend uses a GC? You sure?" Tankun: "Isn't Friend supposed to follow Wax's
 mem?" Asked "Write down the rule, no garbage collector?", the owner chose: "Y"
+
+## D26. Friend's `std` is Go's, translated: what fits stays, and what breaks Friend's rules is changed
+
+2026-12-23.
+
+**Chosen.**
+
+> **Friend's `std` is Go's, translated into Friend. What already fits stays, and what breaks one of Friend's rules gets
+> changed. In the end, there's no Go left.**
+
+- **Go's own version runs inside at first** (D2), until each part is translated. Go's scheduler is translated too, and its
+  garbage collector is deleted, not translated (D25).
+- **What fits is clear by itself and as safe as the rest of Friend,** as `json`, `http`, `time`, `sort` and `split`. That
+  Go programmers already know it is never the reason (goal 3, D2).
+- **What Go does with `err` and `nil` always changes,** into listed failures (D13) and `Maybe` (D17).
+- **What a thing is for is asked before its name.** Go's `fmt` shows, fills in text and reads. Filling in is part of every
+  text (D14), so `fmt` goes rather than being renamed.
+
+**Not decided.** Which modules there are, their names, and the order they're translated in. Where showing and reading
+live. How a module is brought in and reached. The design session's list of what a server needs: `http`, `json`,
+`database`, `log`, `time`, `tasks`, `crypto`, `html`, `files`, `settings` and `test`.
+
+**Weighed.**
+- Go's code kept inside for good, with Friend's names outside, which the design session first proposed. It goes against
+  D2, keeps a Go compiler in Friend forever, and leaves Go's races and `nil` crashes in the library.
+- Writing it all new. It would take years, and new mistakes in code such as encryption cost the most.
+- Changing everything to look like Friend's own. It makes moving from Go harder for nothing (goal 2, D2).
+- The costs: Go's code never says who owns a value, so someone has to choose `copy`, `give` or `shared` as it's
+  translated (D3, D5). The parts in assembly can't be translated. Go's security fixes have to be brought over quickly.
+
+**Tankun's words.** Tankun: "Aren't we supposed to translate?" Tankun: "What if some of Go's already fit?" Tankun: "Why is
+`fmt` changed?" Then a question about `printf`, has code. Asked "Take it: what already fits stays, and what breaks one of
+Friend's rules gets changed?", the owner chose: "Y"
