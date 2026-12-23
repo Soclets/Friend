@@ -1018,3 +1018,52 @@ heal(edit goblin, by: 5)
 **Why this won.** It's the same rule, with no exception for a call, and Wax's too (Wax D3, D70).
 
 **Tankun's words.** Asked "Refuse that too?", the owner chose: "Y"
+
+## D29. A value's part is written with `'`, as `goblin'hp`, and `.` only makes something more exact
+
+2026-12-23.
+
+**Chosen.**
+
+> **`a.b` is still an `a`, only more exact. `a'b` is a's b, a part of a value.**
+
+```
+proc hurt(edit enemy Enemy, amount Int)
+    labels {amount as by}
+    enemy'hp <- _ - amount
+end
+
+show("#{goblin'name} has #{goblin'hp} hp")
+show(enemies[pos: 1]'name)
+total _ = names'len
+```
+
+- **`.` narrows, and nothing else:** `proc.main` is a `proc`, and `len.max` a `len`. The test is whether `a.b` is still an
+  `a`, whatever the words are.
+- **`'` reads a part, or changes one,** a list's length included: a goblin's hp is a number, not a goblin.
+- **Text has only `" "`,** a single character included, so `'` has this one job.
+
+Examples from before D29 write a part with `.`. This changes D19's "`.` only gets a part" and D23's reading of `.` as a part
+or a kind.
+
+**Not decided.** `::`, for something from a module or a named set, and how a module is brought in.
+
+**Weighed.**
+- `goblin.hp`, as nearly every language writes it. `.` would have two jobs, making something more exact and reaching for
+  something else, and that everybody is used to it isn't a reason (goal 3, D2).
+- `goblin::hp`. It fits "something else, found inside", but a value would look like a module.
+- `hp of goblin`. It turns around when chained, as `len of name of goblin`, and an editor can't suggest what comes first.
+- `goblin[part: hp]`, by D10's rule. Far too long for something this common.
+- `goblin->hp`, as C has it. It's one flip away from `<-`.
+- "What belongs to the thing before it" for `.`, which the design session tried in order to keep both jobs. Its test went
+  by how a word was spelled: `proc.main_procedure` would have failed it.
+- The costs: `'` holds a character in Go and text in JavaScript and Python, editors add a second one by themselves, and
+  it looks strange at first.
+
+**Why this won.** Ada and SPARK write it this way, as `Names'Length`, and it reads as English does, "goblin's hp". Each mark
+has one job, and it's one key with no shift.
+
+**Tankun's words.** Tankun: "Wait, I just noticed `.` is doing two things" Tankun: "Even though it's consistent. I still
+think it could be confused with a `goblin` module. So, any ways to do `goblin.hp` without a dot?" Asked "Take
+`goblin'hp`?", the owner chose: "No one would misread it as char. Hm. I think it's good. We'll have to change Wax's too, I
+thin"
