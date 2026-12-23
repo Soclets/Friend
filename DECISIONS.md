@@ -978,7 +978,8 @@ proc add_up_old(prices List<Int>) Int
 - **A `proc` nobody calls is allowed.** The compiler leaves it out of the finished program, and the editor shows it faded.
 - **`unused` in front of a name throws its value away on purpose,** as in Wax (Wax D3) and Flint (Flint D14).
 
-**Not decided.** A call on a line of its own that gives something back, with nothing taking it. How a module is brought in.
+**Not decided.** A call on a line of its own that gives something back, with nothing taking it (settled by D28). How a
+module is brought in.
 
 **Weighed.**
 - Refusing a `proc` nobody calls too. It's rarely a mistake, as one written before the code that calls it, and it would
@@ -990,3 +991,30 @@ proc add_up_old(prices List<Int>) Int
 
 **Tankun's words.** Tankun: "Is an unused `proc` refused yet?" Asked "Take that rule, with `unused` for throwing something
 away on purpose?", the owner chose: "Y"
+
+## D28. A call whose answer nobody takes is refused
+
+2026-12-23.
+
+**Chosen.** D27's rule covers a call on a line of its own, too: if it gives something back, that has to go somewhere.
+
+```
+// refused: a total comes out, and it goes nowhere
+add_up(prices)
+
+// allowed
+total _ = add_up(prices)
+unused total _ = add_up(prices)
+
+// allowed: heal gives nothing back
+heal(edit goblin, by: 5)
+```
+
+**Weighed.**
+- Letting it through, as Go does. An answer that mattered can be lost with nothing said, such as how much of a file was
+  really written.
+- The cost: `unused` on calls made only for what they do.
+
+**Why this won.** It's the same rule, with no exception for a call, and Wax's too (Wax D3, D70).
+
+**Tankun's words.** Asked "Refuse that too?", the owner chose: "Y"
