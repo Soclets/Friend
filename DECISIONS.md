@@ -53,6 +53,8 @@ And its base:
 **Tankun's words.** The message giving the five goals, too long. Tankun: "It forks Go's compiler, though." Tankun: "Woah,
 new mem model is safer than taking theirs, though" Asked "Log that?", the owner chose: "Y"
 
+(Changed by D25: Friend has no garbage collector. Go's stays only until the last Go code is translated.)
+
 ## D3. Where Go would quietly share a value, Friend asks for `copy` or `give`
 
 2026-12-21.
@@ -874,3 +876,48 @@ that isn't there, as `names[pos: 0]`, stops the program at that line. These are 
 **Tankun's words.** Tankun: "Is Friend one-based of zero-based?" Asked "Take the whole set: `for … from … to` or
 `before`, `for_each`, `while`, and `pos` from 1 with `offset` from 0?", the owner chose: "Y, and should we switch Wax to
 this?"
+
+## D25. Friend has no garbage collector: a value is freed when its owner is done with it
+
+2026-12-23.
+
+**Chosen.**
+
+> **Friend has no garbage collector. A value is freed when its owner is done with it, and a `shared` one when its last
+> user is.**
+
+```
+proc greet(name Text)
+    message _ = "Hi, #{name}"
+    show(message)
+end
+// message's owner ends here, so it's freed here
+```
+
+- **It follows from D3 to D5.** A value has one owner: `copy` makes a second value, `give` hands the owning over, and
+  passing a value or an `edit` only lends it until the call ends. So the compiler knows where each one is freed, a value
+  given away on only one way through an `if` included, and nothing is counted while the program runs.
+- **Only `shared` counts its users** (D5), safely between goroutines, and is freed at its last.
+- **What a `read` or `edit` block lends can't leave the block** unless it's copied, since it isn't owned there.
+- **Go's collector stays only until the last Go code is translated** (D2), and isn't used for Friend's own values in the
+  end.
+
+This changes D2, whose text kept Go's collector. The design session had put that in as background, and Tankun never chose
+it by itself.
+
+**Not decided.** Two `shared` values that hold each other, which neither count would ever free. How code that works on raw
+memory is written and marked.
+
+**Weighed.**
+- Go's garbage collector. It lets anything point at anything with nothing to write, but it uses about twice the memory in
+  use by default and works beside the program, to find out what Friend already knows before it runs.
+- Wax's way (Wax D15), which has no collector either, and counts how many names hold each value while a script runs,
+  since `b = a` shares one until it's changed. Friend refuses that line (D3), so there's nothing to count.
+- The costs: more work for the compiler, things that point back at each other are awkward to write, and whether it's as
+  fast as Go (D2) has to be measured.
+
+**Why this won.** It's Wax's memory with the copying made visible, and servers use less memory, with nothing cleaning up
+in the background.
+
+**Tankun's words.** Tankun: "What no. Wdym Friend uses a GC? You sure?" Tankun: "Isn't Friend supposed to follow Wax's
+mem?" Asked "Write down the rule, no garbage collector?", the owner chose: "Y"
