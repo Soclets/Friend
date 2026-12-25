@@ -14,5 +14,5 @@ them is decided.
 - **Two `shared` values that hold each other,** which would never be freed (D25), and two goroutines waiting for each other
   (D5).
 - **Turning one type into another with `as`,** leaving a loop early, `ignore`, `crash` and handlers, starting a goroutine and
-  how they send values to each other, modules and what's public, generics and requirements, required indentation, raw memory
-  (D25), and the licence.
+  how they send values to each other, modules and what's public, generics and requirements, required indentation, and raw memory
+  (D25).

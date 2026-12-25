@@ -1333,3 +1333,24 @@ own rule (D33).
 
 **Tankun's words.** Tankun: "So, we'll remove the `[]` rule mod?" Tankun: "I think you mean `Map<labels>`, yk? Like Wx"
 Tankun: "Could just go `val`, tbh" Tankun: "Let me see `value`" Asked "Take those?", the owner chose: "Y"
+
+## D36. Friend's licences are Wax's: Apache-2.0 WITH LLVM-exception, MIT-0 and CC BY 4.0
+
+2026-12-25.
+
+**Chosen.** Friend takes the same three licences as Wax (Wax D156):
+- **The implementation and tools,** once there are any: Apache-2.0 WITH LLVM-exception (`LICENSE`).
+- **Code samples,** those inside the Markdown files included: MIT-0 (`LICENSE-MIT-0`), with no conditions, not even credit.
+- **The text of the Markdown files,** apart from their code samples: CC BY 4.0 (`LICENSE-CC-BY-4.0`).
+- **Code taken from Go keeps Go's BSD licence and notice beside it,** since Friend forks Go's compiler and translates its
+  library (D2, D26).
+
+The README says which is which, and `REUSE.toml` maps each file to its licence.
+
+**Weighed.**
+- No licence. The repository is public now, but nobody else could legally use or copy any of it.
+- The cost: what people already have under a licence can't be taken back.
+
+**Why this won.** It's the family's own set, and it lets a company build on Friend.
+
+**Tankun's words.** Asked "Give Friend the same three?", the owner chose: "Y"
