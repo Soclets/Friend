@@ -21,6 +21,8 @@ spelled the way it sounds, and it says what the language should be like to use: 
 **Tankun's words.** Tankun: "friend flick zlip onyx Hm... Friend seems simple, just like Go's name (Go ship, I'm your
 Friend)." Asked "Call it Friend?", the owner chose: "Y"
 
+(The repository is public since 2026-12-25.)
+
 ## D2. Friend's goals, and its base: Go's compiler, its own language, its own memory model
 
 2026-12-21.
