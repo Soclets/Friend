@@ -5,7 +5,7 @@ being designed; nothing is built yet. The design is in [`DECISIONS.md`](DECISION
 
 ## Licences
 
-Friend is licensed as Wax is:
+Friend is licensed as [Lohk](https://github.com/Soclets/Lohk) is:
 
 - [`LICENSE`](LICENSE): Apache-2.0 WITH LLVM-exception, for the implementation and the tools, once there are any. It allows
   commercial use and gives a patent promise. Code taken from Go keeps Go's own BSD licence and notice beside it.

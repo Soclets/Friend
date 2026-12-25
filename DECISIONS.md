@@ -3,6 +3,8 @@
 Each decision as Tankun made it, newest last, with their words. Friend is the successor to Flint, which was abandoned on
 2026-12-21. Nothing from Flint counts as decided here until Tankun confirms it.
 
+Wax is Lohk's name until 2026-12-25, so `Wax D…` is a decision in Lohk's log.
+
 ## D1. The language is called Friend
 
 2026-12-21.

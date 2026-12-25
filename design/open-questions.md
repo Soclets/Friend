@@ -1,6 +1,6 @@
 # Friend's open questions
 
-Where the design stopped on 2026-12-23, when Tankun went back to Wax. Each was proposed by the design session, and none of
+Where the design stopped on 2026-12-23, when Tankun went back to Wax, now named Lohk. Each was proposed by the design session, and none of
 them is decided.
 
 - **`a as b` where a part is taken out,** as `case some{value as enemy}` and `case hurt{amount as damage}`, with Wax D248's

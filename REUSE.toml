@@ -1,6 +1,6 @@
 version = 1
 
-# Which licence covers which files, as Wax's are licensed. `reuse lint` checks that every file has one.
+# Which licence covers which files, as Lohk's are licensed. `reuse lint` checks that every file has one.
 
 [[annotations]]
 path = ["**/*.md", "LICENSE", "LICENSE-MIT-0", "LICENSE-CC-BY-4.0", "REUSE.toml"]
